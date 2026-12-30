@@ -1,0 +1,14 @@
+name: Check CloudFormation YAML
+on: [push]
+
+jobs:
+  validate-yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Grab my files
+        uses: actions/checkout@v4
+
+      - name: Check for YAML typos
+        run: |
+          python3 -c 'import yaml; yaml.safe_load(open("ec2-server.yaml"))'
+          echo "Success! Your infrastructure file has zero syntax errors."
